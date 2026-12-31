@@ -1,0 +1,141 @@
+.huseyinfiliz-sort-changer-Page {
+  .ExtensionPage-tabs {
+    .Tabs-nav {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 4px;
+      margin-block-end: 16px;
+      border-radius: 8px;
+      background: var(--control-bg);
+      overflow-x: visible;
+
+      > .Button.Tabs-tab {
+        border: 0;
+        border-block-end: 0;
+        border-radius: 6px;
+        padding-block: 8px;
+        padding-inline: 16px;
+        background: transparent;
+        color: var(--muted-color);
+        font-size: 14px;
+        font-weight: 600;
+        box-shadow: none;
+        transition: background 150ms ease, color 150ms ease;
+
+        &:hover {
+          color: var(--text-color);
+          background: var(--body-bg);
+        }
+
+        &[active] {
+          color: var(--primary-color);
+          --button-color: var(--primary-color);
+          --link-color: var(--primary-color);
+          background: var(--body-bg);
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+          font-weight: 700;
+        }
+      }
+    }
+
+    .Tabs-divider {
+      display: none;
+    }
+
+    .Tabs-content {
+      padding-block-start: 0;
+    }
+  }
+
+  .ExtensionPage-settings {
+    padding-block: 0 16px;
+    padding-inline: 0;
+
+    .AdminPage-settingsForm--sectioned {
+      > .Form-body {
+        --gap: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        width: 100%;
+
+        > .SettingsSection,
+        > .SettingsSection:first-child {
+          width: 100%;
+          max-width: none;
+          --settings-section-body-max-width: none;
+          box-sizing: border-box;
+          margin: 0;
+          padding: 24px;
+          border: 1px solid var(--control-bg);
+          border-radius: 8px;
+          background: var(--body-bg);
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        > .Form-controls {
+          position: static;
+          border-block-start: 0;
+          padding-block: 4px 0;
+          padding-inline: 0;
+          margin-block-start: 0;
+          background: transparent;
+          display: flex;
+          flex-wrap: wrap;
+          gap: 10px;
+          align-self: flex-start;
+        }
+      }
+    }
+
+    .SettingsSection {
+      &-header {
+        max-width: none;
+      }
+
+      &-title {
+        font-size: 16px;
+        font-weight: 700;
+      }
+
+      &-icon {
+        color: var(--primary-color);
+      }
+
+      &-body {
+        max-width: none;
+
+        .Select {
+          max-width: 100%;
+        }
+      }
+    }
+  }
+
+  @media @phone {
+    .ExtensionPage-tabs {
+      .Tabs-nav {
+        display: flex;
+        width: 100%;
+
+        > .Button.Tabs-tab {
+          flex: 1;
+          justify-content: center;
+          padding-block: 8px;
+          padding-inline: 10px;
+          font-size: 13px;
+        }
+      }
+    }
+
+    .ExtensionPage-settings {
+      .AdminPage-settingsForm--sectioned > .Form-body {
+        > .SettingsSection,
+        > .SettingsSection:first-child {
+          padding: 16px;
+        }
+      }
+    }
+  }
+}
