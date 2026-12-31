@@ -69,7 +69,11 @@ app.initializers.add('huseyinfiliz-sort-changer', () => {
     const tags = m.route.param('tags');
 
     if (isManagedRoute(sticky.q, sticky.filter, tags)) {
-      return getConfiguredDefaultSort() ?? original();
+      const defaultSort = getConfiguredDefaultSort();
+
+      if (defaultSort) {
+        return defaultSort;
+      }
     }
 
     return original();
