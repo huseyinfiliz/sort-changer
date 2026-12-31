@@ -60,6 +60,27 @@ class DefaultSortResolver
             return null;
         }
 
+        return $this->resolveSortAlias($alias);
+    }
+
+    /**
+     * Resolve the configured alias (including "latest") to its API sort string.
+     * Used when "Keep stickied discussions on top" is disabled so even the core
+     * "latest" order is sent explicitly and skips sticky pinning.
+     */
+    public function getUnpinnedApiSort(): ?string
+    {
+        $alias = $this->settings->get(self::SETTING_DEFAULT_SORT);
+
+        if (! is_string($alias) || $alias === '') {
+            $alias = 'latest';
+        }
+
+        return $this->resolveSortAlias($alias);
+    }
+
+    private function resolveSortAlias(string $alias): ?string
+    {
         $apiSort = $this->discussions->sortMap()[$alias] ?? null;
 
         return is_string($apiSort) && $apiSort !== '' ? $apiSort : null;

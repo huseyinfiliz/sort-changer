@@ -49,7 +49,7 @@ class InjectUnpinnedDefaultSort implements MiddlewareInterface
             return $handler->handle($request);
         }
 
-        $apiSort = $this->resolver->getDefaultApiSort();
+        $apiSort = $this->resolver->getUnpinnedApiSort();
 
         if ($apiSort !== null) {
             $query['sort'] = $apiSort;
