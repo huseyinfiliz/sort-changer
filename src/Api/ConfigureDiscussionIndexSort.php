@@ -23,6 +23,8 @@ class ConfigureDiscussionIndexSort
     public function __invoke(Endpoint\Index $endpoint): Endpoint\Index
     {
         return $endpoint->extractSort(function (Context $context, array $defaultExtracts, array $visibleSorts): ?array {
+            /** @var array{sort: array<string, string>|null, filter?: array<string, mixed>} $defaultExtracts */
+            /** @var string[] $visibleSorts */
             $requestedSort = $context->queryParam('sort');
 
             // Preserve any explicit sort requested by the user, API client, or tag default.

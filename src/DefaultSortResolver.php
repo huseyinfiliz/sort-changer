@@ -88,6 +88,8 @@ class DefaultSortResolver
 
     /**
      * Determine whether the default sort should apply to a discussion listing with the given filters.
+     *
+     * @param array<string, mixed> $filters
      */
     public function shouldApplyToFilters(array $filters): bool
     {
@@ -143,6 +145,6 @@ class DefaultSortResolver
             $sort[$name] = $direction;
         }
 
-        return $sort !== [] ? $sort : null;
+        return $sort;
     }
 }
