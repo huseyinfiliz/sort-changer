@@ -1,8 +1,11 @@
 {
     "name": "huseyinfiliz/sort-changer",
-    "description": "Change default discussion sort order in Flarum",
+    "description": "Change the default discussion sort order in Flarum",
     "keywords": [
-        "flarum"
+        "flarum",
+        "sort",
+        "discussion",
+        "index"
     ],
     "type": "flarum-extension",
     "license": "MIT",
@@ -16,6 +19,13 @@
             "role": "Developer"
         }
     ],
+    "homepage": "https://huseyinfiliz.com",
+    "support": {
+        "forum": "https://discuss.flarum.org/d/38032-sort-changer-extension",
+        "issues": "https://github.com/huseyinfiliz/sort-changer/issues",
+        "source": "https://github.com/huseyinfiliz/sort-changer",
+        "docs": "https://github.com/huseyinfiliz/sort-changer/blob/2.x/README.md"
+    },
     "autoload": {
         "psr-4": {
             "HuseyinFiliz\\SortChanger\\": "src/"
@@ -31,18 +41,21 @@
                 "backgroundColor": "#3498db"
             }
         },
+        "flagrow": {
+            "discuss": "https://discuss.flarum.org/d/38032-sort-changer-extension"
+        },
         "flarum-cli": {
             "modules": {
                 "admin": true,
                 "forum": true,
                 "js": true,
-                "jsCommon": true,
+                "jsCommon": false,
                 "css": true,
                 "locale": true,
                 "gitConf": true,
                 "githubActions": false,
                 "prettier": true,
-                "typescript": false,
+                "typescript": true,
                 "bundlewatch": false,
                 "frontendTesting": false,
                 "backendTesting": false,
